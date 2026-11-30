@@ -1,25 +1,21 @@
-# Xiaoqing Zhao · 学术网站与设计作品集
+# Xiaoqing Zhao · Academic website
 
-这是可直接发布到 GitHub Pages 的静态网站。只需上传，不必安装工具、构建或配置令牌。
+新版英文学术站。首页展示硕士论文中到馆前、馆内和离馆后的学习路径，点选任一阶段即可跳到论文展开对应的服务蓝图。黄绿配色的 APP 开屏图不再展示。首页的研究摘要切换、作品集筛选和案例交互保留。
 
 ## 本地预览
 
-解压本次下载的 `Xiaoqing-Zhao-GitHub-Pages-v2.zip`，用浏览器打开[首页](<./index.html>)。包内含 [硕士论文页](<./thesis.html>)、[设计作品集](<./portfolio.html>)、[学术简历](<./cv.html>)及其样式、脚本和 [assets/](<./assets/>)。首页位于解压后的顶层。作品集中的图可点开看大图；[精选作品集 PDF](<./assets/xiaoqing-zhao-design-portfolio-selected.pdf>)也可单独下载。
+解压新版 `Xiaoqing-Zhao-GitHub-Pages-v3.1.zip`，用浏览器打开顶层的[首页](<./index.html>)。也可直接打开[论文](<./thesis.html>)、[作品集](<./portfolio.html>)和[学术简历](<./cv.html>)。请保留整个 [assets 资源目录](<./assets/>)。不需要安装软件、运行构建或输入令牌。
 
-## 如果之前已经上线
+## 更新已经上线的站点
 
-**不必重建仓库或重新设置 Pages。** 打开原仓库，在 **Code → Add file → Upload files** 将新版文件和整个资源目录上传到原发布目录，保留层级，以新版覆盖同名文件。请整包更新，以免漏掉[作品集页](<./portfolio.html>)、[作品集样式](<./portfolio.css>)或图片。提交到原发布分支，等待 Pages 自动重新发布，网址不变。然后用无痕窗口打开已有网址，确认导航出现 **Design portfolio** 并打开任一个案例。
+1. 登录 `xiaoqing1232`，打开[仓库上传页](https://github.com/xiaoqing1232/academic-site/upload/main)（**Code → Add file → Upload files**）。
+2. 上传解压后的**全部文件和整个资源目录**，保持原层级。不要上传 ZIP，也不要套一层外部文件夹。确认[首页](<./index.html>)直接放在仓库的 `main` 根目录。
+3. 点 **Commit changes** 提交到 `main`，等待 [Actions](https://github.com/xiaoqing1232/academic-site/actions) 中的 **pages build and deployment** 完成。刷新 [网站](https://xiaoqing1232.github.io/academic-site/)，网址不变。**不需要重新配置 Pages，也不需要添加域名。** 旧版的样式文件不会被新版引用，可以留在仓库里。
 
-## 如果还没上线
+全新仓库首次发布时才需要 **Settings → Pages → Deploy from a branch → main → /(root)**。本包也兼容个人主页根目录或其他 GitHub Pages 项目名。
 
-1. 登录已验证邮箱的 GitHub 账号，在 [新建仓库](https://github.com/new) 创建名为 `academic-site` 的 **Public** 仓库，可勾选 **Add README** 初始化分支。默认网址是 `https://USERNAME.github.io/academic-site/`。如希望使用域名根目录，可以用小写的 `USERNAME.github.io` 作为仓库名；每个账号只有一个这样的个人站，请勿覆盖另一个正在使用的个人站。
-2. 在仓库的 **Code → Add file → Upload files** 上传**解压后的文件与整个资源目录**，不要上传 ZIP 本身或外层文件夹；[首页](<./index.html>)要在仓库根目录。提交到默认分支（通常是 `main`）。若分支受保护，按仓库规则用 PR 合并。
-3. 打开 **Settings → Pages → Build and deployment**，选择 **Deploy from a branch → `main` → `/(root)` → Save**。等待 GitHub 部署后，在 **Pages → Visit site** 获取实际网址。
+## 公开内容范围
 
-官方文档：[网页上传文件](https://docs.github.com/zh/repositories/working-with-files/managing-files/adding-a-file-to-a-repository#adding-a-file-to-a-repository-on-github) · [Pages 发布源设置](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
-
-## 公开范围
-
-- GitHub Free 可以从公开仓库发布 Pages。访客能看网站和公开仓库的文件及提交历史，只上传确认适合公开的内容。
-- 包含 [19 页论文节选](<./assets/zhao-masters-thesis-selected-pages.pdf>)和 [5 页精选设计作品集](<./assets/xiaoqing-zhao-design-portfolio-selected.pdf>)。原始 20 页作品集、含联系方式的画面、成绩单、原始简历、博士研究计划、论文签字页、访谈原文及原附件未随站点发布。ResearchGate 链接来自提供的材料；即使第三方平台需要验证，站内两份 PDF 也可访问。
-- 对外入口为已核实的公开 [OSF 学术档案](https://osf.io/rnc5f/)，未公开原始简历邮箱。在默认 `*.github.io` 地址访问时，页脚自动显示 **Site on GitHub** 并指向站点仓库。站内资源采用相对路径，兼容个人主页和项目站。
+- 提供[19 页论文节选](<./assets/zhao-masters-thesis-selected-pages.pdf>)、[5 页设计作品集选编](<./assets/xiaoqing-zhao-design-portfolio-selected.pdf>)，以及从用户提供的原始论文和作品集中精选的原型、蓝图和设计图。原始申请文件、证件、成绩单、含联系方式的作品集图版和原始研究记录未收入。
+- 论文中来自不同研究阶段的 74 份有效问卷与 80 组家庭原型评估分开说明，四项学习结果保留出处和研究限制。设计概念与验证过的研究结果分开呈现。
+- **Print / Save as PDF** 可通过浏览器将公开[学术简历](<./cv.html>)保存为 PDF。对外学术档案入口为[OSF](https://osf.io/rnc5f/)。

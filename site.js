@@ -1,125 +1,199 @@
 (() => {
   'use strict';
 
-  const header = document.querySelector('[data-header]');
-  const toggle = header?.querySelector('.menu-toggle');
-  const nav = header?.querySelector('.main-nav');
-  if (toggle && nav) {
-    const compact = window.matchMedia('(max-width: 650px)');
-    const sign = toggle.querySelector('span');
-    const setOpen = (open) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      sign.textContent = open ? '−' : '+';
-      nav.hidden = compact.matches && !open;
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const menu = document.querySelector('[data-menu]');
+  const nav = document.getElementById('site-nav');
+  if (menu && nav) {
+    document.documentElement.classList.add('nav-enhanced');
+    const icon = menu.querySelector('span');
+    const setMenu = (open) => {
+      menu.hidden = !mobile.matches;
+      nav.hidden = mobile.matches && !open;
+      menu.setAttribute('aria-expanded', String(mobile.matches && open));
+      icon.textContent = open ? '−' : '+';
     };
-    const sync = () => {
-      const focusWasInMenu = nav.contains(document.activeElement);
-      const focusWasOnToggle = document.activeElement === toggle;
-      toggle.hidden = !compact.matches;
-      setOpen(false);
-      if (compact.matches && focusWasInMenu) toggle.focus();
-      if (!compact.matches && focusWasOnToggle) nav.querySelector('a')?.focus();
-    };
-    header.classList.add('enhanced-nav');
-    sync();
-    compact.addEventListener('change', sync);
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    header.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && compact.matches && !nav.hidden) {
-        setOpen(false);
-        toggle.focus();
-      }
+    setMenu(false);
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+    mobile.addEventListener?.('change', () => {
+      const active = document.activeElement;
+      setMenu(false);
+      if (mobile.matches && nav.contains(active)) menu.focus();
+      else if (!mobile.matches && active === menu) nav.querySelector('a')?.focus();
     });
-    nav.addEventListener('click', (event) => {
-      const anchor = event.target.closest('a[href^="#"]');
-      if (!compact.matches || !anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      setOpen(false);
-      document.getElementById(anchor.hash.slice(1))?.focus({ preventScroll: true });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      menu.focus();
     });
   }
 
-  document.querySelectorAll('[data-print]').forEach((button) => {
-    button.hidden = false;
-    button.addEventListener('click', () => window.print());
-  });
+  const plainClick = (event) => !event.defaultPrevented && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+  const hashId = () => {
+    try { return decodeURIComponent(window.location.hash.slice(1)); }
+    catch { return ''; }
+  };
 
-  document.querySelectorAll('[data-copy]').forEach((button) => {
-    const source = document.querySelector(button.dataset.copy);
-    const status = button.parentElement.querySelector('[data-copy-status]');
-    if (!source || !status) return;
-    let reset;
-    const initialLabel = button.textContent;
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      clearTimeout(reset);
-      let copied = false;
-      const text = source.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      } catch {
-        const selection = window.getSelection();
-        if (selection) {
-          const range = document.createRange();
-          range.selectNodeContents(source);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          try { copied = document.execCommand('copy'); } catch { /* Leave text selected for manual copying. */ }
-          if (copied) selection.removeAllRanges();
-        }
-      }
-      button.textContent = copied ? 'Copied' : 'Text selected';
-      status.textContent = copied ? 'Citation copied to the clipboard.' : 'Citation selected. Use your device’s copy command.';
-      reset = window.setTimeout(() => { button.textContent = initialLabel; }, 2400);
+  document.querySelectorAll('[data-tabs]').forEach((group) => {
+    const list = group.querySelector('[data-tab-list]');
+    const tabs = Array.from(list.querySelectorAll('[data-lens]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+    if (tabs.length < 2 || panels.some((panel) => !panel || !group.contains(panel))) return;
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((tab, index) => {
+      tab.id = `research-tab-${index + 1}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panels[index].id);
+      panels[index].setAttribute('role', 'tabpanel');
+      panels[index].setAttribute('aria-labelledby', tab.id);
+      panels[index].tabIndex = 0;
+    });
+    const display = (index, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+    const showFromLocation = () => {
+      const i = panels.findIndex((panel) => panel.id === hashId());
+      if (i >= 0) display(i);
+      return i >= 0;
+    };
+    if (!showFromLocation()) display(0);
+    window.addEventListener('hashchange', showFromLocation);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (event) => {
+        if (!plainClick(event)) return;
+        event.preventDefault();
+        display(i);
+      });
+      tab.addEventListener('keydown', (event) => {
+        let selected;
+        if (event.key === 'ArrowRight') selected = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') selected = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') selected = 0;
+        else if (event.key === 'End') selected = tabs.length - 1;
+        else if (event.key === ' ') selected = i;
+        else return;
+        event.preventDefault();
+        display(selected, true);
+      });
     });
   });
+
+  const collection = document.querySelector('[data-collection]');
+  if (collection) {
+    const bar = collection.querySelector('[data-filter-bar]');
+    const options = Array.from(bar.querySelectorAll('[data-filter]'));
+    const projects = Array.from(collection.querySelectorAll('[data-project]'));
+    const status = bar.querySelector('[data-filter-status]');
+    const display = (type) => {
+      let visible = 0;
+      projects.forEach((project) => {
+        project.hidden = type !== 'all' && project.dataset.project !== type;
+        if (!project.hidden) visible++;
+      });
+      options.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === type)));
+      status.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    };
+    const reveal = (id) => {
+      const project = projects.find((candidate) => candidate.id === id);
+      if (!project) return;
+      if (project.hidden) display('all');
+      project.querySelector('details').open = true;
+      return project;
+    };
+    options.forEach((button) => button.addEventListener('click', () => display(button.dataset.filter)));
+    document.querySelectorAll('.project-map a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (plainClick(event)) reveal(link.hash.slice(1));
+      });
+    });
+    window.addEventListener('hashchange', () => {
+      const target = reveal(hashId());
+      if (target) target.scrollIntoView({ block: 'start' });
+    });
+    bar.hidden = false;
+    display('all');
+    reveal(hashId());
+  }
+
+  // A link to a single blueprint stage should show its contents on arrival.
+  const revealStage = () => {
+    const stage = document.getElementById(hashId());
+    if (stage?.matches('details.stage')) stage.open = true;
+  };
+  revealStage();
+  window.addEventListener('hashchange', revealStage);
+
+  const anchors = Array.from(document.querySelectorAll('.section-nav a[href^="#"]'));
+  if (anchors.length) {
+    const updateCurrent = () => anchors.forEach((anchor) => {
+      if (anchor.hash.slice(1) === hashId()) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
+    });
+    updateCurrent();
+    window.addEventListener('hashchange', updateCurrent);
+  }
 
   const gallery = document.querySelector('[data-gallery]');
   if (typeof gallery?.showModal === 'function') {
-    const galleryImage = gallery.querySelector('[data-gallery-image]');
-    const galleryCaption = gallery.querySelector('[data-gallery-caption]');
-    const galleryOriginal = gallery.querySelector('[data-gallery-original]');
-    const galleryTitle = gallery.querySelector('#artifact-dialog-title');
-    const closeFigure = gallery.querySelector('[data-gallery-close]');
-    let currentTrigger;
-    document.querySelectorAll('[data-figure]').forEach((trigger) => {
-      trigger.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || gallery.open) return;
-        const thumb = trigger.querySelector('img');
-        const caption = trigger.closest('figure')?.querySelector('figcaption');
-        if (!thumb || !caption) return;
-        currentTrigger = trigger;
-        galleryImage.src = trigger.href;
-        galleryImage.alt = thumb.alt;
-        galleryOriginal.href = trigger.href;
-        galleryCaption.replaceChildren(...Array.from(caption.childNodes, (node) => node.cloneNode(true)));
-        galleryTitle.textContent = trigger.getAttribute('aria-label')?.replace(/^View larger:\s*/, '') || 'Portfolio figure';
-        gallery.showModal();
-        event.preventDefault();
-        closeFigure.focus();
-      });
-    });
-    closeFigure.addEventListener('click', () => gallery.close());
+    const image = gallery.querySelector('[data-gallery-image]');
+    const caption = gallery.querySelector('[data-gallery-caption]');
+    const source = gallery.querySelector('[data-gallery-source]');
+    const title = gallery.querySelector('h2');
+    const close = gallery.querySelector('[data-close]');
+    let trigger;
+    document.querySelectorAll('a[data-figure]').forEach((link) => link.addEventListener('click', (event) => {
+      if (!plainClick(event) || gallery.open) return;
+      const thumbnail = link.querySelector('img');
+      if (!thumbnail) return;
+      trigger = link;
+      image.src = link.href;
+      image.alt = thumbnail.alt;
+      source.href = link.href;
+      const figure = link.closest('figure')?.querySelector('figcaption');
+      caption.textContent = figure ? Array.from(figure.childNodes).map((node) => node.textContent.trim()).filter(Boolean).join(' · ') : '';
+      title.textContent = (link.getAttribute('aria-label') ?? 'Source figure').replace(/^Enlarge (the )?/, '').replace(/^./, (char) => char.toUpperCase());
+      gallery.showModal();
+      event.preventDefault();
+      close.focus();
+    }));
+    close.addEventListener('click', () => gallery.close());
     gallery.addEventListener('close', () => {
-      galleryImage.removeAttribute('src');
-      galleryOriginal.removeAttribute('href');
-      currentTrigger?.focus({ preventScroll: true });
-      currentTrigger = undefined;
+      if (gallery.open) return;
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+      image.removeAttribute('src');
+      source.removeAttribute('href');
     });
   }
 
-  // Default GitHub Pages addresses identify the site repository without any setup or API calls.
-  const pagesHost = /^([a-z0-9][a-z0-9-]{0,38})\.github\.io$/i.exec(window.location.hostname);
-  if (pagesHost && /^https?:$/.test(window.location.protocol)) {
-    const owner = pagesHost[1];
-    const firstSegment = window.location.pathname.split('/')[1];
-    const isRootPage = /^(?:index|thesis|portfolio|cv)\.html$/i.test(firstSegment);
-    const repo = !isRootPage && /^[a-z0-9_.-]{1,100}$/i.test(firstSegment) && firstSegment !== '.' && firstSegment !== '..'
-      ? firstSegment
-      : `${owner}.github.io`;
-    document.querySelectorAll('[data-github-source]').forEach((anchor) => {
-      anchor.href = `https://github.com/${owner}/${repo}`;
-      anchor.hidden = false;
+  const print = document.querySelector('[data-print]');
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+  }
+
+  const copy = document.querySelector('[data-copy]');
+  const citation = document.querySelector('[data-citation]');
+  if (copy && citation) {
+    const status = document.querySelector('[data-copy-status]');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent.trim());
+        status.textContent = 'Citation copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Citation selected. Use your browser’s copy command.';
+      }
     });
   }
 })();

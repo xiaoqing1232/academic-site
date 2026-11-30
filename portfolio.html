@@ -3,109 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Four design case studies by Xiaoqing Zhao: Tangible Show, Peking Opera Makeup, Life on the River, and CIRCLE. Each case connects research methods to specific design decisions.">
-  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="Four design projects by Xiaoqing Zhao: a virtual degree show, a cultural learning interface, riverside safety signage, and a visual identity system.">
+  <meta name="theme-color" content="#faf8f3">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Design Portfolio — Xiaoqing Zhao">
-  <meta property="og:description" content="Four case studies in immersive interaction, cultural learning, public communication, and visual identity.">
-  <title>Design Portfolio — Xiaoqing Zhao</title>
+  <meta property="og:title" content="Design portfolio — Xiaoqing Zhao">
+  <title>Design portfolio — Xiaoqing Zhao</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./portfolio.css">
   <script src="./site.js" defer></script>
 </head>
-<body class="portfolio-page" id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-header>
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html"><img src="./assets/favicon.svg" width="34" height="34" alt=""><span>Xiaoqing Zhao</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">+</span></button>
-      <nav class="main-nav" id="primary-nav" aria-label="Main navigation"><a href="./thesis.html">Master’s thesis</a><a href="./portfolio.html" aria-current="page">Design portfolio</a><a href="./index.html#agenda">Research</a><a href="./cv.html">Academic CV</a><a class="nav-profile" href="https://osf.io/rnc5f/" target="_blank" rel="noopener noreferrer">OSF <span aria-hidden="true">↗</span></a></nav>
-    </div>
-  </header>
+<body class="portfolio" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">XZ</span><span>Xiaoqing Zhao</span></a>
+    <button type="button" class="menu-toggle" data-menu aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./thesis.html">Research</a><a href="./portfolio.html" aria-current="page">Portfolio</a><a href="./cv.html">CV</a></nav>
+    <a class="header-profile" href="https://osf.io/rnc5f/" target="_blank" rel="noopener noreferrer">OSF <span aria-hidden="true">↗</span></a>
+  </div></header>
 
   <main id="main" tabindex="-1">
-    <header class="portfolio-masthead">
-      <div class="wrap portfolio-masthead-inner">
-        <div class="portfolio-title">
-          <p class="eyebrow"><span class="marker" aria-hidden="true"></span> Four design case studies</p>
-          <h1>Design<br class="portfolio-title-break"> portfolio<span aria-hidden="true">.</span></h1>
-          <p>How I move from a question about people or context to a prototype, an interface, or a visual system.</p>
-          <div class="actions"><a class="button portfolio-pdf-button" href="./assets/xiaoqing-zhao-design-portfolio-selected.pdf" target="_blank" rel="noopener">Read the selected portfolio (PDF) <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="./thesis.html">Master’s thesis <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <nav class="folio-index" aria-label="Portfolio case studies">
-          <p class="eyebrow">Project index</p>
-          <ol><li><a href="#tangible-show"><span class="folio">01</span><span>Tangible Show<small>Design sprint · VR interaction</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#opera-makeup"><span class="folio">02</span><span>Peking Opera Makeup<small>Cultural learning · UX</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#life-on-the-river"><span class="folio">03</span><span>Life on the River<small>Safety · Public communication</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#circle"><span class="folio">04</span><span>CIRCLE<small>Visual identity · Spatial applications</small></span><span aria-hidden="true">↘</span></a></li></ol>
-        </nav>
-      </div>
+    <header class="shell page-hero portfolio-hero">
+      <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> Xiaoqing Zhao / Selected work</p><h1>Design <em>portfolio.</em></h1><p class="lede">Four projects, each built around a different constraint: distance, unfamiliarity, safety, or recognition.</p><div class="actions"><a class="button" href="./assets/xiaoqing-zhao-design-portfolio-selected.pdf" target="_blank" rel="noopener">Selected portfolio (PDF) <span aria-hidden="true">↗</span></a></div></div>
+      <nav class="project-map" aria-label="Jump to a project"><p class="eyebrow">Jump to a project</p><ol><li><a href="#tangible-show"><span>01</span>Tangible Show <span aria-hidden="true">↓</span></a></li><li><a href="#opera-makeup"><span>02</span>Peking Opera Makeup <span aria-hidden="true">↓</span></a></li><li><a href="#life-on-the-river"><span>03</span>Life on the River <span aria-hidden="true">↓</span></a></li><li><a href="#circle"><span>04</span>CIRCLE <span aria-hidden="true">↓</span></a></li></ol></nav>
     </header>
 
-    <div class="wrap case-collection">
-      <article class="folio-case vr-case" id="tangible-show" tabindex="-1" aria-labelledby="tangible-title">
-        <header class="folio-case-head"><p class="case-number" aria-hidden="true">01</p><div><p class="eyebrow accent">Immersive interaction · Five-day design sprint</p><h2 id="tangible-title">Tangible Show</h2><p class="case-question">How might prospective design students compare programs through the work students make, even when they cannot visit degree shows in person?</p></div></header>
-        <div class="folio-case-body">
-          <div class="folio-evidence">
-            <dl class="case-steps"><div><dt>Discovery</dt><dd>The team interviewed prospective applicants, prioritized their questions, and mapped the journey from choosing a major to deciding among offers.</dd></div><div><dt>Design decision</dt><dd>Show examples of student work within a browsable exhibition, reached by selecting a country, school, and major.</dd></div><div><dt>My contribution</dt><dd>The sprint and rapid prototype were group work. I designed the icon system and interface screens shown here, including the program-selection flow and exhibition controls.</dd></div></dl>
-            <p class="evidence-status"><b>Evidence:</b> A storyboard, rapid prototype, and exploratory user testing documented in the sprint. This was not a deployed admissions platform.</p>
+    <div class="shell portfolio-collection" data-collection>
+      <div class="filter-bar" data-filter-bar hidden><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All work</button><button type="button" data-filter="digital" aria-pressed="false" aria-controls="project-list">Digital experiences</button><button type="button" data-filter="visual" aria-pressed="false" aria-controls="project-list">Communication &amp; identity</button></div><p class="eyebrow" data-filter-status role="status">04 projects</p></div>
+      <div class="project-list" id="project-list">
+        <article id="tangible-show" class="folio-case show-tone" data-project="digital" tabindex="-1" aria-labelledby="tangible-title">
+          <div class="case-top">
+            <figure class="case-preview"><a class="project-art show-art" href="./assets/portfolio/degree-show-interface.webp" data-figure aria-label="Enlarge the program selection interface"><img src="./assets/portfolio/degree-show-interface.webp" width="824" height="562" alt="Virtual degree show interface for choosing a country, school, and major." decoding="async"><span class="project-index" aria-hidden="true">01</span><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Program-selection interface <span>Source portfolio, p. 20</span></figcaption></figure>
+            <div class="case-summary"><p class="eyebrow">01 / Immersive interaction</p><h2 id="tangible-title">Tangible Show</h2><p>How might applicants compare design programs through student work when they cannot visit degree shows in person?</p><ul class="tag-list"><li>Five-day team sprint</li><li>Individual UI &amp; icons</li></ul></div>
           </div>
-          <div class="case-figures case-figures--vr">
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/degree-show-interface.webp" data-figure aria-label="View larger: program-selection interface"><img src="./assets/portfolio/degree-show-interface.webp" width="824" height="562" alt="Wireframe interface for choosing a country, school, and major before entering a virtual degree exhibition." decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Program-selection interface <span>Source portfolio, p. 20</span></figcaption></figure>
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/degree-show-controls.webp" data-figure aria-label="View larger: exhibition controls and icon system"><img src="./assets/portfolio/degree-show-controls.webp" width="748" height="742" alt="Icon designs for navigating an exhibition, viewing media, and reading author comments." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Exhibition controls and icon system <span>Source portfolio, p. 20</span></figcaption></figure>
+          <details class="project-process"><summary>Process, role &amp; more artwork</summary><div class="process-grid">
+            <div><dl class="case-steps"><div><dt>Discovery</dt><dd>The team interviewed prospective applicants and mapped the decisions they faced, from choosing a major to comparing offers.</dd></div><div><dt>Design decision</dt><dd>Let applicants select a country, school, and major before they browse examples of student work in a virtual exhibition.</dd></div><div><dt>My contribution</dt><dd>The sprint, storyboard, and rapid prototype were team work. I designed the icon system and interface screens shown here, including program selection and exhibition controls.</dd></div></dl><p class="case-evidence"><strong>Scope:</strong> A rapid prototype and exploratory user testing, not a live admissions platform.</p></div>
+            <figure class="artifact"><a href="./assets/portfolio/degree-show-controls.webp" data-figure aria-label="Enlarge the exhibition controls and icon system"><img src="./assets/portfolio/degree-show-controls.webp" width="748" height="742" alt="Navigation, media, and discussion controls for the virtual exhibition." loading="lazy" decoding="async"><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Exhibition controls and icon system <span>Source portfolio, p. 20</span></figcaption></figure>
+          </div></details>
+        </article>
+        <article id="opera-makeup" class="folio-case opera-tone" data-project="digital" tabindex="-1" aria-labelledby="opera-title">
+          <div class="case-top">
+            <figure class="case-preview"><a class="project-art opera-art" href="./assets/portfolio/opera-interface.webp" data-figure aria-label="Enlarge the Peking opera makeup app"><img src="./assets/portfolio/opera-interface.webp" width="1400" height="618" alt="App screens showing an opera role introduction and ways to customize makeup, hair, and background." loading="lazy" decoding="async"><span class="project-index" aria-hidden="true">02</span><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Role introduction and makeup interface <span>Source portfolio, p. 15</span></figcaption></figure>
+            <div class="case-summary"><p class="eyebrow">02 / Cultural learning</p><h2 id="opera-title">Peking Opera Makeup</h2><p>What should a beginner be able to find, understand, and try when learning about stage makeup?</p><ul class="tag-list"><li>Journey mapping</li><li>UX concept</li></ul></div>
           </div>
-        </div>
-      </article>
-
-      <article class="folio-case opera-case" id="opera-makeup" tabindex="-1" aria-labelledby="opera-title">
-        <header class="folio-case-head"><p class="case-number" aria-hidden="true">02</p><div><p class="eyebrow accent">Cultural learning · UX and visual design</p><h2 id="opera-title">Peking Opera Makeup</h2><p class="case-question">What should a beginner be able to find, understand, and try when learning about Peking opera makeup?</p></div></header>
-        <div class="folio-case-body">
-          <div class="folio-evidence">
-            <dl class="case-steps"><div><dt>Discovery</dt><dd>A review of role conventions and makeup references informed a persona and a beginner’s learning journey. The map surfaced a practical barrier: finding trustworthy references and knowing what to do next.</dd></div><div><dt>Design decision</dt><dd>Organize the experience around recognizable stage roles, then offer a way to try a look, find tools and lessons, and review it using a photo.</dd></div><div><dt>Artifact</dt><dd>An app flow and screen mock-ups connect the stage references, the learning materials, and the customization tools.</dd></div></dl>
-            <p class="evidence-status"><b>Evidence:</b> A documented design concept. The journey map informed the interface; it is not a measure of learning gains.</p>
+          <details class="project-process"><summary>Process &amp; journey map</summary><div class="process-grid">
+            <div><dl class="case-steps"><div><dt>Discovery</dt><dd>Role conventions and makeup references informed a persona and a beginner’s journey. The map surfaced difficulties with finding examples and knowing what to do next.</dd></div><div><dt>Design decision</dt><dd>Use stage roles as entry points. Give learners tools and tutorials, a way to try a look, and a photo to revisit the result.</dd></div><div><dt>Design output</dt><dd>An app flow and illustrated mock-ups connect cultural references to specific learning tasks.</dd></div></dl><p class="case-evidence"><strong>Scope:</strong> A design concept. The journey map informed the mock-ups; it does not measure learning.</p></div>
+            <figure class="artifact"><a href="./assets/portfolio/opera-flow.webp" data-figure aria-label="Enlarge the beginner journey map"><img src="./assets/portfolio/opera-flow.webp" width="1450" height="570" alt="Journey map of preparing, applying, adjusting, and photographing a makeup look." loading="lazy" decoding="async"><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Beginner journey and intervention points <span>Source portfolio, p. 13</span></figcaption></figure>
+          </div></details>
+        </article>
+        <article id="life-on-the-river" class="folio-case river-tone" data-project="visual" tabindex="-1" aria-labelledby="river-title">
+          <div class="case-top">
+            <figure class="case-preview"><a class="project-art river-art" href="./assets/portfolio/river-warning.webp" data-figure aria-label="Enlarge the deep-water warning study"><img src="./assets/portfolio/river-warning.webp" width="553" height="703" alt="Deep-water warning organized around a large headline and three restriction icons." loading="lazy" decoding="async"><span class="project-index" aria-hidden="true">03</span><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Warning hierarchy <span>Source portfolio, p. 10</span></figcaption></figure>
+            <div class="case-summary"><p class="eyebrow">03 / Public information</p><h2 id="river-title">Life on the River</h2><p>How can a riverside sign make an immediate hazard visible without putting residents’ lives on display?</p><ul class="tag-list"><li>Contextual inquiry</li><li>Signage &amp; material study</li></ul></div>
           </div>
-          <div class="case-figures case-figures--opera">
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/opera-interface.webp" data-figure aria-label="View larger: makeup learning app mock-ups"><img src="./assets/portfolio/opera-interface.webp" width="1400" height="618" alt="Peking opera app mock-ups show a role introduction, tools, and a screen for customizing makeup, hair, and background." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Role introduction and makeup interface <span>Source portfolio, p. 15</span></figcaption></figure>
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/opera-flow.webp" data-figure aria-label="View larger: beginner journey map"><img src="./assets/portfolio/opera-flow.webp" width="1450" height="570" alt="Journey map for a beginner preparing, applying, adjusting, and photographing an opera makeup look." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Beginner journey and opportunities for lessons or tools <span>Source portfolio, p. 13</span></figcaption></figure>
+          <details class="project-process"><summary>Process &amp; print-layer study</summary><div class="process-grid">
+            <div><dl class="case-steps"><div><dt>Discovery</dt><dd>Observations and conversations along Wuhan’s riverside informed the trade-off between nighttime visibility for visitors and privacy for residents.</dd></div><div><dt>Design decision</dt><dd>Make the deep-water warning the first thing a visitor sees. Separate household information from the warning and explore luminous material for nighttime legibility.</dd></div><div><dt>Design output</dt><dd>A warning-sign concept and a print-layer study comparing ordinary ink and a luminous coating.</dd></div></dl><p class="case-evidence"><strong>Scope:</strong> A signage and material proposal, not a tested or approved safety installation.</p></div>
+            <figure class="artifact"><a href="./assets/portfolio/river-material.webp" data-figure aria-label="Enlarge the luminous print-layer study"><img src="./assets/portfolio/river-material.webp" width="984" height="630" alt="Layered print study comparing ordinary ink with a luminous coating." loading="lazy" decoding="async"><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Print-layer study <span>Source portfolio, p. 10</span></figcaption></figure>
+          </div></details>
+        </article>
+        <article id="circle" class="folio-case circle-tone" data-project="visual" tabindex="-1" aria-labelledby="circle-title">
+          <div class="case-top">
+            <figure class="case-preview"><a class="project-art circle-art" href="./assets/portfolio/circle-spatial.webp" data-figure aria-label="Enlarge the CIRCLE visual identity in space"><img src="./assets/portfolio/circle-spatial.webp" width="1170" height="842" alt="Retail interior mock-ups applying the CIRCLE identity to reception and wall graphics." loading="lazy" decoding="async"><span class="project-index" aria-hidden="true">04</span><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Identity in the interior <span>Source portfolio, p. 6</span></figcaption></figure>
+            <div class="case-summary"><p class="eyebrow">04 / Visual identity</p><h2 id="circle-title">CIRCLE</h2><p>Can one visual rule communicate the idea of recurring trends across letters, products, and a retail space?</p><ul class="tag-list"><li>Letterform design</li><li>Spatial mock-ups</li></ul></div>
           </div>
-        </div>
-      </article>
-
-      <article class="folio-case river-case" id="life-on-the-river" tabindex="-1" aria-labelledby="river-title">
-        <header class="folio-case-head"><p class="case-number" aria-hidden="true">03</p><div><p class="eyebrow accent">Public communication · Information design</p><h2 id="river-title">Life on the River</h2><p class="case-question">How can riverside signage make an immediate hazard visible without treating residents’ daily lives as part of the display?</p></div></header>
-        <div class="folio-case-body">
-          <div class="folio-evidence">
-            <dl class="case-steps"><div><dt>Discovery</dt><dd>The Wuhan riverside study mapped fishing households’ routines and compared the needs of residents and visitors, including nighttime visibility and privacy.</dd></div><div><dt>Design decision</dt><dd>Make the deep-water warning the first thing a visitor sees. Keep household information off the warning itself, and explore how contrast and luminous material might help the sign stay legible at night.</dd></div><div><dt>Artifact</dt><dd>A warning-sign prototype and a print-layer study exploring ordinary ink and a luminous coating.</dd></div></dl>
-            <p class="evidence-status"><b>Evidence:</b> A signage and material concept, not a tested or approved safety installation.</p>
-          </div>
-          <div class="case-figures case-figures--river">
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/river-warning.webp" data-figure aria-label="View larger: deep-water warning study"><img src="./assets/portfolio/river-warning.webp" width="553" height="703" alt="Prototype with a large deep-water warning and separate icons for swimming, fishing, and boating restrictions." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Warning hierarchy <span>Source portfolio, p. 10</span></figcaption></figure>
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/river-material.webp" data-figure aria-label="View larger: ink and luminous print-layer study"><img src="./assets/portfolio/river-material.webp" width="984" height="630" alt="Print-layer study comparing ordinary printing ink with a luminous coating for visibility." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Luminous print-layer study <span>Source portfolio, p. 10</span></figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="folio-case circle-case" id="circle" tabindex="-1" aria-labelledby="circle-title">
-        <header class="folio-case-head"><p class="case-number" aria-hidden="true">04</p><div><p class="eyebrow accent">Visual systems · Brand experience</p><h2 id="circle-title">CIRCLE</h2><p class="case-question">How can a retail concept about recurring trends use one visual idea across lettering, products, and space?</p></div></header>
-        <div class="folio-case-body">
-          <div class="folio-evidence">
-            <dl class="case-steps"><div><dt>Discovery</dt><dd>The project looked at how younger shoppers encounter old and new styles across media, retail, and pop-up spaces.</dd></div><div><dt>Design decision</dt><dd>Use an interrupted circle as the visual rule. The same break reappears in letterforms and gives the different applications a recognizable connection.</dd></div><div><dt>Artifact</dt><dd>Logo and lettering explorations, color and material studies, and mock-ups for products, promotion, and the retail interior.</dd></div></dl>
-            <p class="evidence-status"><b>Evidence:</b> An exploratory commercial design concept. The mock-ups show how the identity works as a system, not commercial outcomes.</p>
-          </div>
-          <div class="case-figures case-figures--circle">
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/circle-spatial.webp" data-figure aria-label="View larger: CIRCLE spatial applications"><img src="./assets/portfolio/circle-spatial.webp" width="1170" height="842" alt="Retail interior mock-ups applying the CIRCLE identity to a reception area, wall graphics, and directional signs." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Visual identity applied to the interior <span>Source portfolio, p. 6</span></figcaption></figure>
-            <figure class="case-figure"><a class="artifact-link" href="./assets/portfolio/circle-identity.webp" data-figure aria-label="View larger: CIRCLE lettering system"><img src="./assets/portfolio/circle-identity.webp" width="784" height="1093" alt="Letterform sketches and guidelines show the recurring broken-circle motif in the CIRCLE identity." loading="lazy" decoding="async"><span class="artifact-zoom" aria-hidden="true">↗</span></a><figcaption>Letterform rules and iteration <span>Source portfolio, p. 5</span></figcaption></figure>
-          </div>
-        </div>
-      </article>
+          <details class="project-process"><summary>Process &amp; lettering system</summary><div class="process-grid">
+            <div><dl class="case-steps"><div><dt>Discovery</dt><dd>The project looked at how younger shoppers encounter old and new styles across media, retail, and pop-up spaces.</dd></div><div><dt>Design decision</dt><dd>Use an interrupted circle as the visual rule. The same break reappears in the alphabet and gives the applications a recognizable connection.</dd></div><div><dt>Design output</dt><dd>Lettering, color and material studies, and mock-ups for objects, promotion, and the interior.</dd></div></dl><p class="case-evidence"><strong>Scope:</strong> An exploratory identity system, not a claim of commercial launch or impact.</p></div>
+            <figure class="artifact"><a href="./assets/portfolio/circle-identity.webp" data-figure aria-label="Enlarge the CIRCLE lettering system"><img src="./assets/portfolio/circle-identity.webp" width="784" height="1093" alt="Lettering variations and guides built around the interrupted-circle form." loading="lazy" decoding="async"><span class="zoom" aria-hidden="true">↗</span></a><figcaption>Letterform rules and iterations <span>Source portfolio, p. 5</span></figcaption></figure>
+          </div></details>
+        </article>
+      </div>
     </div>
-
-    <aside class="portfolio-bridge" aria-labelledby="bridge-title"><div class="wrap portfolio-bridge-inner"><div><p class="eyebrow accent"><span class="marker" aria-hidden="true"></span> From design to evaluation</p><h2 id="bridge-title">See the methods tested in my thesis</h2><p>The museum study pairs observations about family visits with service blueprinting and a mixed-methods evaluation. It is the strongest example of how I connect design decisions to evidence about learning.</p></div><a class="button primary" href="./thesis.html">Read the master’s thesis case <span aria-hidden="true">→</span></a></div></aside>
+    <aside class="home-next"><div class="shell next-layout"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> Design and evaluation</p><h2>See what I tested in the museum.</h2></div><div><p>The thesis shows how fieldwork informed a prototype and how the prototype was evaluated with families.</p><a class="text-link" href="./thesis.html">Read the thesis case <span aria-hidden="true">→</span></a></div></div></aside>
   </main>
-
-  <dialog class="artifact-dialog" data-gallery aria-labelledby="artifact-dialog-title">
-    <div class="artifact-dialog-bar"><p id="artifact-dialog-title">Portfolio figure</p><button type="button" class="button secondary" data-gallery-close>Close <span aria-hidden="true">×</span></button></div>
-    <figure><img alt="" data-gallery-image><figcaption><span data-gallery-caption></span><a class="text-link" data-gallery-original target="_blank" rel="noopener">Open original size <span aria-hidden="true">↗</span></a></figcaption></figure>
-  </dialog>
-  <footer class="site-footer"><div class="wrap footer-inner"><div><a class="footer-name" href="./index.html">Xiaoqing Zhao</a><p>Learning experience design · Human-centered AI</p></div><nav aria-label="Footer navigation"><a href="./thesis.html">Master’s thesis</a><a href="./cv.html">Academic CV</a><a href="https://osf.io/rnc5f/" target="_blank" rel="noopener noreferrer">OSF Profile <span aria-hidden="true">↗</span></a><a data-github-source target="_blank" rel="noopener noreferrer" hidden>Site on GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+  <dialog class="gallery" data-gallery aria-labelledby="gallery-title"><div class="gallery-bar"><h2 id="gallery-title">Source figure</h2><button type="button" class="button" data-close>Close <span aria-hidden="true">×</span></button></div><figure><img data-gallery-image alt=""><figcaption><span data-gallery-caption></span><a class="text-link" data-gallery-source target="_blank" rel="noopener">Open original size <span aria-hidden="true">↗</span></a></figcaption></figure></dialog>
+  <footer class="site-footer"><div class="shell footer-inner"><div><a class="footer-name" href="./index.html">Xiaoqing Zhao</a><p>Learning experience design &amp; human-centered AI</p></div><nav aria-label="Footer navigation"><a href="./index.html">Home</a><a href="./thesis.html">Thesis</a><a href="./cv.html">CV</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 </body>
 </html>
